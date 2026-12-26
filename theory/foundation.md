@@ -41,6 +41,22 @@ Store	Persists application-defined information across threads
 Long-term memory	Useful information retained across conversations
 
 
+now comes the next important topic toolruntime , it simply contain the information of current agent execution
+
+
+and one of the most important engineering rule, 
+never put the business logic inside the tool. 
+
+
+now comes the control layer while the agent execution : middleware. 
+
+
+
+
+
+
+
+
 
 
 

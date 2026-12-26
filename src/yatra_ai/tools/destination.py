@@ -1,5 +1,7 @@
 from langchain.tools import tool
 
+from yatra_ai.schemas.tool_input import HotelSearchInput
+
 
 DESTINATIONS = {
     "pokhara": {

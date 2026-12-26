@@ -1,8 +1,16 @@
 from langchain.agents import create_agent
 
 from yatra_ai.tools.destination import get_destination_info
+from yatra_ai.context import TravelContext
+from yatra_ai.tools.saved_trips import get_saved_trip
 
 from langgraph.checkpoint.memory import InMemorySaver
+
+
+from yatra_ai.middleware.tool_guard import protect_sensitive_tools
+
+from yatra_ai.tools.demo import demo_book
+
 
 
 SYSTEM_PROMPT = """
@@ -33,9 +41,13 @@ def create_travel_agent(model):
 
     agent = create_agent(
         model=model,
-        tools=[get_destination_info],
+        tools=[get_destination_info , get_saved_trip , demo_book],
         system_prompt=SYSTEM_PROMPT,
         checkpointer=checkpointer,
+        context_schema=TravelContext , 
+        middleware= [
+            protect_sensitive_tools
+        ]
     )
 
     return agent
