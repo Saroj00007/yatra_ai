@@ -50,6 +50,53 @@ never put the business logic inside the tool.
 
 now comes the control layer while the agent execution : middleware. 
 
+now we are going to understand the agent orchastration. 
+we are using langgraph orchastration to understand the agent execution so that we can build our own custom agent workflow. 
+
+
+2. What exactly is a graph?
+A graph is a collection of:
+1. State — the information being carried through the workflow.
+2. Nodes — the functions that perform work.
+3. Edges — the connections that determine what runs next.
+
+
+here node is simply the python function and edge is the arrow that tell which node to execute after that. 
+
+there are two types of edge 
+normal edge and conditional edge. 
+
+ok now conditional edge and dynamic routing. 
+
+
+generally what you do is 
+
+        builder  = stategraph(tripstate) 
+
+        builder.add_node("validate" , func_name)
+
+        builder.add_edge(START , validate) -> it simply connect two nodes, like a connection
+
+        builder.add_conditional_edge("validation"  ,
+        route_after_validation , 
+          {
+            "clarify": "calrify"  ,
+            "generate" : "generate" 
+          }
+        )
+
+
+        trip_workflow = builder.compile()
+
+    and this is the whole graph working mechanism  , and in those funciton we introduce the how to graph works. 
+
+
+Lesson 15: Graph Loops, State Updates, and Conversational Workflows
+
+
+
+
+
 
 
 

@@ -49,7 +49,7 @@ async def main():
             "messages": [
                 {
                     "role": "user",
-                    "content": "Retrieve my saved trip trip-101. And book the hotel for me ",
+                    "content": "Retrieve my saved trip trip-101.and book a hotel for me. ",
                 }
             ]
         },

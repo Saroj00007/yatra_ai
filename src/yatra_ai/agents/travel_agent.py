@@ -9,7 +9,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 
 from yatra_ai.middleware.tool_guard import protect_sensitive_tools
 
-from yatra_ai.tools.demo import demo_book
+from yatra_ai.tools.demo import book_hotel
 
 
 
@@ -41,7 +41,7 @@ def create_travel_agent(model):
 
     agent = create_agent(
         model=model,
-        tools=[get_destination_info , get_saved_trip , demo_book],
+        tools=[get_destination_info , get_saved_trip , book_hotel ],
         system_prompt=SYSTEM_PROMPT,
         checkpointer=checkpointer,
         context_schema=TravelContext , 

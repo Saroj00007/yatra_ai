@@ -1,4 +1,4 @@
-from collections.abc import Callable
+from collections.abc import Callable , Awaitable
 
 from langchain.agents.middleware import wrap_tool_call
 from langchain.messages import ToolMessage
@@ -9,9 +9,9 @@ from langgraph.types import Command
 
 # generally what it means is when a tool call request is made by llm it generally pass throug this and execute through this. 
 @wrap_tool_call
-def protect_sensitive_tools(
+async def protect_sensitive_tools(
     request: ToolCallRequest,
-    handler: Callable[[ToolCallRequest], ToolMessage | Command],
+    handler: Callable[[ToolCallRequest], Awaitable[ToolMessage | Command]],
 ) -> ToolMessage | Command:
 
     tool_name = request.tool_call["name"]
@@ -29,4 +29,4 @@ def protect_sensitive_tools(
         )
 
     # Allow other tools to execute normally.
-    return handler(request)
+    return await  handler(request)
