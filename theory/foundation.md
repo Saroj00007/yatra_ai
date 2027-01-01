@@ -93,6 +93,18 @@ generally what you do is
 
 Lesson 15: Graph Loops, State Updates, and Conversational Workflows
 
+now main three things: 
+    -state -checkpointer -threads
+
+
+![alt text](image.png)
+
+state reducers and message loops in langgraph. 
+
+
+
+
+
 
 
 
